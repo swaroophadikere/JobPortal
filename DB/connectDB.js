@@ -1,12 +1,24 @@
 import mongoose from 'mongoose';
 
-// connecting to database
 const connectDB = async () => {
-    const connectionUrl = process.env.DB_URI;
-    mongoose.connect(connectionUrl, { useNewUrlParser: true, useUnifiedTopology: true })
-        .then(() => console.log(`Database connected successfully`))
-        .catch((err) => console.log("Getting Error from DB connection" + err.message))
+  try {
+    if (mongoose.connection.readyState >= 1) {
+      console.log("🟢 MongoDB already connected");
+      return;
+    }
+
     mongoose.set('strictQuery', false);
+
+    const connectionUrl = process.env.DB_URI;
+    await mongoose.connect(connectionUrl, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    });
+
+    console.log("✅ Database connected successfully");
+  } catch (err) {
+    console.error("❌ MongoDB connection error:", err.message);
+  }
 };
 
 export default connectDB;

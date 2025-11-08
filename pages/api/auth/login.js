@@ -28,7 +28,8 @@ export default async (req, res) => {
         const isMatch = await compare(password, checkUser.password);
         if (!isMatch) return res.status(401).json({ success: false, message: "Incorrect Password" });
 
-        const token = jwt.sign({ id: checkUser._id, email: checkUser.email }, process.env.JWT_SECREAT, { expiresIn: '1d' });
+        const token = jwt.sign({ id: checkUser._id, email: checkUser.email }, process.env.JWT_SECRET, { expiresIn: '1d' });
+
         const finalData = {token , user : checkUser}
         return res.status(200).json({ success: true, message: "Login Successfull",  finalData})
 
